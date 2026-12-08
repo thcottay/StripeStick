@@ -19,6 +19,7 @@
   };
   const FAULT_TIPS = {
     high_hands: 'high hands at the top',
+    across_line: 'being across the line at the top',
     low_hip_turn: 'not enough hip turn',
     hips_spinning: 'hips spinning out',
   };

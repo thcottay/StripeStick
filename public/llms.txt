@@ -18,6 +18,7 @@
 ## Swing faults it addresses
 
 - High hands at the top. Set the stick across the trail shoulder front to back, emulating Ben Hogan's "pane of glass" concept. When the hands extend above the shoulder plane in the backswing, you feel the stick.
+- Across the line at the top. Set the stick across the trail shoulder front to back. If the club shaft makes contact with the stick at the top of the backswing, the club is across the line, pointing right of the target. Swing slowly and avoid contact with the stick.
 - Not enough hip turn. Set the stick across the waist. It shows how far the hips rotate on the way back, so a stalled turn is easy to spot.
 - Hips spinning out. Keep the stick at the waist and make sure the hands drop in front of the stick before completing the turn.
 

@@ -9,6 +9,7 @@ const clean = (value, max) =>
 const CHOICES = {
   fault: {
     high_hands: 'High hands at the top',
+    across_line: 'Across the line at the top',
     low_hip_turn: 'Not enough hip turn',
     hips_spinning: 'Hips spinning out',
     not_sure: 'Not sure',

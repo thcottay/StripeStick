@@ -314,13 +314,13 @@ h2[tabindex="-1"]:focus { outline: none; }
 
 .faults {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   margin-top: 44px;
 }
 .fault__plate {
   position: relative;
-  aspect-ratio: 400 / 450;
+  aspect-ratio: 1;
   background: var(--cream);
   margin-bottom: 24px;
 }
@@ -413,8 +413,10 @@ h2[tabindex="-1"]:focus { outline: none; }
 .stages--1 { grid-template-columns: minmax(0, 278fr) clamp(32px, 5.2vw, 75px) minmax(0, 846fr); }
 .stages--2 { grid-template-columns: minmax(0, 388fr) clamp(32px, 5.2vw, 75px) minmax(0, 486fr); padding-inline: 11%; }
 .stages--3 { grid-template-columns: minmax(0, 533fr) clamp(32px, 5.2vw, 75px) minmax(0, 499fr); padding-inline: 5%; }
+.stages--across { grid-template-columns: minmax(0, 178fr) clamp(32px, 5.2vw, 75px) minmax(0, 414fr); }
 .stage img { width: 100%; }
 .stage__pair { display: grid; grid-template-columns: 448fr 398fr; align-items: center; }
+.stage__pair--across { grid-template-columns: 224fr 190fr; }
 .stage__arrow { justify-self: center; }
 .stage__label {
   display: block;
@@ -940,6 +942,7 @@ h2[tabindex="-1"]:focus { outline: none; }
   .box, .box--storage { grid-template-columns: minmax(0, 1fr); }
   .drill { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .drill__num { margin-bottom: 16px; }
+  .faults { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -961,9 +964,8 @@ h2[tabindex="-1"]:focus { outline: none; }
   .hero__body { grid-template-columns: minmax(0, 1fr); margin-top: 28px; gap: 24px; }
   .hero__copy { padding-bottom: 0; }
 
-  .faults, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile { min-height: 0; }
-  .fault__plate { aspect-ratio: auto; height: clamp(340px, 100vw, 460px); }
 
   .view--signup, .view--done { grid-template-columns: minmax(0, 1fr); }
   .done__plate { min-height: 0; }
@@ -971,7 +973,8 @@ h2[tabindex="-1"]:focus { outline: none; }
 }
 
 @media (max-width: 720px) {
-  .results, .questions, .box__items { grid-template-columns: minmax(0, 1fr); }
+  .results, .questions, .box__items, .faults { grid-template-columns: minmax(0, 1fr); }
+  .fault__plate { aspect-ratio: auto; height: clamp(340px, 100vw, 460px); }
   .section--band { border-top-width: 28px; }
   .results { gap: 40px; margin-top: 32px; }
   .panel { padding: 16px; }
