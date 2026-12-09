@@ -2,3 +2,7 @@
 node_modules/
 .netlify/
 .claude/
+
+# Guide pages built from content/ by scripts/build-pages.mjs. Edit the Markdown instead.
+public/**/index.html
+!public/index.html

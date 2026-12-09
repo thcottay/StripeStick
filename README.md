@@ -1,14 +1,17 @@
 # StripeStick
 
-Promotional product page and waitlist flow. Plain HTML, CSS and JavaScript in `public/`, with a small dependency-free Node server in `server/`.
+Promotional product page and waitlist flow. Plain HTML, CSS and JavaScript in `public/`, with a small dependency-free Node server in `server/`. The guide pages are written in Markdown in `content/` and built into `public/` by `scripts/build-pages.mjs`.
 
 ## Run it
 
 ```bash
+npm install
 npm start
 ```
 
-The site runs at http://localhost:3000. Set `PORT` to change the port. Requires Node 18 or newer.
+This builds the guide pages and serves the site at http://localhost:3000. Set `PORT` to change the port. Requires Node 18 or newer.
+
+While writing, `npm run dev` rebuilds the pages and restarts the server whenever a file changes.
 
 ## Waitlist flow
 
@@ -100,7 +103,7 @@ Each waitlist step sends the same custom event to both services:
 
 ## Search and AI visibility
 
-Besides the home page, the site has guide pages written to answer the questions golfers search for. Each is plain HTML in `public/`:
+Besides the home page, the site has guide pages written to answer the questions golfers search for. Each is a Markdown file in `content/`, which the build turns into HTML. The built pages aren't committed, so edit the Markdown, never `public/**/index.html`. [content/README.md](content/README.md) explains how to write and add pages.
 
 | URL | Page |
 | --- | --- |
@@ -118,12 +121,12 @@ Each guide opens with a short "Quick answer", uses question headings and ends wi
 
 ### Writing the copy
 
-Copy still to be written is marked `TODO-COPY` and shows as a red dashed box on the page. Replace the whole `<p class="todo-copy">` element with your own paragraphs or lists. In the comparison table, replace the cell text and remove `class="todo-copy"` from the cell.
+Copy still to be written is marked `TODO-COPY` in the Markdown files and shows as a red dashed box on the page. Replace each placeholder with your own paragraphs, lists or table cells.
 
 - Make each quick answer complete on its own, in 40–60 words.
 - State facts plainly and specifically. Don't claim results, prices or dates that aren't settled.
-- When you add a guide page, add it to `sitemap.xml`, `llms.txt` and the footer links on every page.
-- Update the `Updated` date and the `dateModified` value when you make substantial changes to a page.
+- Set `updated` in the page's front matter when you make substantial changes. It feeds the page's date, structured data and sitemap.
+- New pages are added to `sitemap.xml`, `llms.txt` and the footer links automatically.
 
 ### Checking pages
 
@@ -131,13 +134,13 @@ Copy still to be written is marked `TODO-COPY` and shows as a red dashed box on 
 npm run check
 ```
 
-This checks titles, descriptions, canonical URLs, headings, structured data, internal links, image alt text, the sitemap and `llms.txt`. FAQ structured data has to match the visible FAQ word for word, so after editing a FAQ answer, run:
+This checks titles, descriptions, canonical URLs, headings, structured data, internal links, image alt text, the sitemap and `llms.txt`. FAQ structured data has to match the visible FAQ word for word. The guide pages handle this themselves, but after editing a FAQ answer on the home page, run:
 
 ```bash
 npm run fix-faq
 ```
 
-Netlify runs the check on every deploy. On a production deploy, any remaining `TODO-COPY` fails the deploy, and the live site keeps its last good version. Preview deploys only warn. Run `npm run check:launch` to check as production does.
+Netlify builds the pages and runs the check on every deploy. On a production deploy, any remaining `TODO-COPY` fails the deploy, and the live site keeps its last good version. Preview deploys only warn. Run `npm run check:launch` to check as production does.
 
 ### After launch
 

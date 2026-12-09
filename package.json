@@ -4,12 +4,19 @@
   "private": true,
   "description": "StripeStick promotional site and waitlist.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "start": "node server/index.mjs",
-    "dev": "node --watch server/index.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "start": "node scripts/build-pages.mjs && node server/index.mjs",
+    "dev": "node scripts/build-pages.mjs --watch & node --watch server/index.mjs",
     "check": "node scripts/check-site.mjs",
     "check:launch": "node scripts/check-site.mjs --strict",
     "fix-faq": "node scripts/check-site.mjs --fix-faq"
+  },
+  "dependencies": {
+    "marked": "15.0.12",
+    "yaml": "2.9.1"
   }
 }
