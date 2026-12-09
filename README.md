@@ -33,9 +33,9 @@ Without JavaScript the sign-up form renders at the end of the page, posts normal
 
 | Service | Used for | Data it receives | Configured in |
 | --- | --- | --- | --- |
-| [Netlify](https://www.netlify.com) | Hosting and the waitlist API function | Visitor requests and form submissions | `netlify.toml` and Netlify environment variables |
+| [Netlify](https://www.netlify.com) | Hosting, the waitlist API function and the inbound-email webhook | Visitor requests and form submissions | `netlify.toml` and Netlify environment variables |
 | Google Sheets and Apps Script | Waitlist storage | Email, first name, consent wording and questionnaire answers | `google-apps-script/Code.gs`, `GOOGLE_SHEETS_WEBHOOK_URL` and `GOOGLE_SHEETS_SECRET` |
-| [Resend](https://resend.com) | Confirmation emails and sign-up alerts | Email and first name | `server/email.mjs`, `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO` and `SIGNUP_NOTIFY_EMAIL` |
+| [Resend](https://resend.com) | Confirmation emails, sign-up alerts, and receiving and forwarding mail sent to the domain | Email and first name, and the full content of emails sent to @stripestick.com addresses | `server/email.mjs`, `server/inbound.mjs`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `SIGNUP_NOTIFY_EMAIL` and `INBOUND_FORWARD_TO` |
 | [Microsoft Clarity](https://clarity.microsoft.com) | Session recordings, heatmaps and funnel events | Page activity, with form inputs and first names masked | `public/js/analytics.js` |
 | [Google Analytics](https://analytics.google.com) | Traffic, sources and conversions | Page views and waitlist step events, with no names or emails | `public/js/analytics.js` |
 
@@ -82,6 +82,35 @@ Setup:
 | `SIGNUP_NOTIFY_EMAIL` (optional) | Where to send an alert for each new sign-up |
 
 The alert uses the same rule as the confirmation email, so repeat sign-ups don't trigger one. It's plain text with the person's email and first name. Keep the address in an environment variable, because the repository is public.
+
+## Receiving email
+
+Email sent to any @stripestick.com address, such as scott@stripestick.com, is forwarded to a personal inbox. There's no mailbox to run:
+
+1. The domain's MX record points at Resend, which receives and stores each email.
+2. Resend calls the webhook at `/api/inbound-email` (`netlify/functions/inbound-email.mjs`).
+3. `server/inbound.mjs` checks the webhook's signature, fetches the email and its attachments from Resend, and sends it on to `INBOUND_FORWARD_TO`.
+
+The forward comes from your own domain as "Sender Name via StripeStick", with Reply-To set to the original sender, so pressing Reply in Gmail answers them directly. A line at the top says which address it was sent to. Senders that fail SPF, DKIM or DMARC checks get `[Unverified sender]` in the subject. Attachments over 25 MB in total aren't forwarded but stay downloadable in Resend under **Emails > Receiving**.
+
+If a forward fails, the endpoint returns an error and Resend retries over the next day. Each email is sent with an idempotency key, so a retry never forwards the same email twice.
+
+Setup:
+
+1. In Resend, open the domain and turn on **Enable Receiving**, then add the MX record it shows in your DNS.
+2. Make sure `RESEND_API_KEY` has **Full access**. Fetching received emails needs more than sending access.
+3. Deploy the site, then in Resend go to **Webhooks > Add Webhook**. Enter `https://yourdomain.com/api/inbound-email` and choose the `email.received` event.
+4. Open the new webhook, copy its signing secret (`whsec_...`) and set these environment variables in Netlify, then redeploy:
+
+| Variable | Example |
+| --- | --- |
+| `RESEND_WEBHOOK_SECRET` | `whsec_...` |
+| `INBOUND_FORWARD_TO` | Your personal inbox. Defaults to `SIGNUP_NOTIFY_EMAIL` |
+| `INBOUND_FROM` (optional) | The address forwards come from. Defaults to `EMAIL_FROM` |
+
+Without the secret and a forwarding address, the endpoint refuses every request and Resend keeps retrying, so set both before adding the webhook, or replay failed deliveries from the webhook's page afterwards.
+
+To reply as scott@stripestick.com from Gmail, add it under **Settings > Accounts > Send mail as**, with SMTP server `smtp.resend.com`, port 465 (SSL), username `resend` and a Resend API key as the password. Pick it in the From menu when you reply, or make it the default.
 
 ## Analytics
 

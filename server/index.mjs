@@ -1,10 +1,11 @@
-// Minimal, dependency-free server: static site plus the two waitlist endpoints.
+// Minimal, dependency-free server: static site, the two waitlist endpoints and the inbound-email webhook.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { API_ROUTES, MAX_BODY, createServicesFromEnv, runRoute } from './waitlist.mjs';
+import { MAX_WEBHOOK_BODY, createForwarderFromEnv } from './inbound.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -14,6 +15,8 @@ const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 20;
 
 const services = createServicesFromEnv();
+const handleInbound = createForwarderFromEnv();
+const INBOUND_PATH = '/api/inbound-email';
 if (!process.env.GOOGLE_SHEETS_WEBHOOK_URL || !process.env.GOOGLE_SHEETS_SECRET) {
   console.warn('GOOGLE_SHEETS_WEBHOOK_URL and GOOGLE_SHEETS_SECRET are not set. Waitlist sign-ups will fail.');
 }
@@ -75,13 +78,13 @@ function send(res, status, body, headers = {}) {
 const sendJson = (res, status, payload) =>
   send(res, status, JSON.stringify(payload), { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
 
-function readBody(req) {
+function readBody(req, limit = MAX_BODY) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY) {
+      if (size > limit) {
         // Stop buffering but let the 413 response reach the client before the socket closes.
         chunks.length = 0;
         reject(Object.assign(new Error('too large'), { status: 413 }));
@@ -153,6 +156,11 @@ async function serveStatic(req, res, pathname) {
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   try {
+    if (pathname === INBOUND_PATH) {
+      if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+      const result = await handleInbound({ headers: req.headers, raw: await readBody(req, MAX_WEBHOOK_BODY) });
+      return sendJson(res, result.status, result.json);
+    }
     if (API_ROUTES[pathname]) {
       if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
       if (rateLimited(clientIp(req))) {
