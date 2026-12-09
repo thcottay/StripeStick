@@ -1,6 +1,9 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+  # Fails the deploy on broken links, mismatched structured data, sitemap gaps, or, in production,
+  # placeholder copy. The live site keeps its last good deploy when this fails.
+  command = "node scripts/check-site.mjs"
 
 # Steps of the waitlist flow. All are the same page, and waitlist.js shows the right step.
 [[redirects]]

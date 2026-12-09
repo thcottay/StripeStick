@@ -7,6 +7,9 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node server/index.mjs",
-    "dev": "node --watch server/index.mjs"
+    "dev": "node --watch server/index.mjs",
+    "check": "node scripts/check-site.mjs",
+    "check:launch": "node scripts/check-site.mjs --strict",
+    "fix-faq": "node scripts/check-site.mjs --fix-faq"
   }
 }

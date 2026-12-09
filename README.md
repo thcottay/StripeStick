@@ -98,11 +98,57 @@ Each waitlist step sends the same custom event to both services:
 | `waitlist_thanks` | Submitted the questions |
 | `waitlist_skipped` | Skipped the questions |
 
+## Search and AI visibility
+
+Besides the home page, the site has guide pages written to answer the questions golfers search for. Each is plain HTML in `public/`:
+
+| URL | Page |
+| --- | --- |
+| `/drills/` | Overview of the four swing faults |
+| `/drills/high-hands-at-the-top/` | Fault guide and drill |
+| `/drills/across-the-line-at-the-top/` | Fault guide and drill |
+| `/drills/not-enough-hip-turn/` | Fault guide and drill |
+| `/drills/hips-spinning-out/` | Fault guide and drill |
+| `/swing-plane/` | What swing plane is and how to feel it |
+| `/stripestick-vs-alignment-sticks/` | Comparison with alignment sticks, video, mirrors and lessons |
+| `/faq/` | Full FAQ |
+| `/about/` | The story behind StripeStick |
+
+Each guide opens with a short "Quick answer", uses question headings and ends with an FAQ, because search engines and AI answers quote passages like these. Every page has its own title, description, canonical URL, breadcrumbs and structured data, and is listed in `sitemap.xml` and `llms.txt`.
+
+### Writing the copy
+
+Copy still to be written is marked `TODO-COPY` and shows as a red dashed box on the page. Replace the whole `<p class="todo-copy">` element with your own paragraphs or lists. In the comparison table, replace the cell text and remove `class="todo-copy"` from the cell.
+
+- Make each quick answer complete on its own, in 40–60 words.
+- State facts plainly and specifically. Don't claim results, prices or dates that aren't settled.
+- When you add a guide page, add it to `sitemap.xml`, `llms.txt` and the footer links on every page.
+- Update the `Updated` date and the `dateModified` value when you make substantial changes to a page.
+
+### Checking pages
+
+```bash
+npm run check
+```
+
+This checks titles, descriptions, canonical URLs, headings, structured data, internal links, image alt text, the sitemap and `llms.txt`. FAQ structured data has to match the visible FAQ word for word, so after editing a FAQ answer, run:
+
+```bash
+npm run fix-faq
+```
+
+Netlify runs the check on every deploy. On a production deploy, any remaining `TODO-COPY` fails the deploy, and the live site keeps its last good version. Preview deploys only warn. Run `npm run check:launch` to check as production does.
+
+### After launch
+
+- Verify the site in Google Search Console and Bing Webmaster Tools, and submit `https://stripestick.com/sitemap.xml` to both.
+- Use the URL Inspection tool in Search Console to request indexing of each new page.
+
 ## Deploying to Netlify
 
 `netlify.toml` sets the publish folder, the waitlist URL rewrites and the security headers. `netlify/functions/waitlist.mjs` replaces the Node server's API and shares its logic through `server/waitlist.mjs`. The function limits each IP address to 20 requests a minute.
 
-In the Netlify UI, leave the build command and base directory blank. Add `GOOGLE_SHEETS_WEBHOOK_URL` and `GOOGLE_SHEETS_SECRET` under **Site configuration > Environment variables**, available to all scopes or at least to Functions. Don't put them in `netlify.toml`, because functions can't read variables set there and the repository is public.
+In the Netlify UI, leave the build command and base directory blank. `netlify.toml` sets the build command to the site check, described under Search and AI visibility. Add `GOOGLE_SHEETS_WEBHOOK_URL` and `GOOGLE_SHEETS_SECRET` under **Site configuration > Environment variables**, available to all scopes or at least to Functions. Don't put them in `netlify.toml`, because functions can't read variables set there and the repository is public.
 
 ## Before launch
 
