@@ -949,6 +949,7 @@ h2[tabindex="-1"]:focus { outline: none; }
 .crumbs a[aria-current="page"] { text-decoration: none; }
 .page-title { max-width: 18ch; margin-top: 18px; font-size: clamp(2.375rem, 5.55vw, 5rem); }
 .page-updated { margin-top: 28px; font-size: .9375rem; color: var(--mint); }
+.page-updated a { color: inherit; text-underline-offset: 4px; }
 
 .article-wrap { background: var(--cream); color: var(--ink); padding-block: clamp(48px, 5.55vw, 80px) clamp(64px, 6.67vw, 96px); }
 .article-layout {
