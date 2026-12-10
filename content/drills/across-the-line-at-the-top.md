@@ -16,7 +16,7 @@ card_text: "Your club points to the right of the target, leading to inconsistent
 
 # Answers the page's main question on its own, in 40–60 words
 quick_answer: >-
-  Affix StripeStick to the top of your trail shoulder and perpendicular to the ground when you stand straight up. An across the line swing will be visible in video, as the club will cross over StripeStick at the top of your swing. In longer swings, your club will make contact with StripeStick, creating immediate feedback. Avoid this contact by keeping your club pointing at your target at the top of your swing.
+  Affix StripeStick front to back across your trail shoulder, parallel to the ground when you stand tall. An across the line swing will be visible in video, as the club will cross over StripeStick at the top of your swing. In longer swings, your club will make contact with StripeStick, creating immediate feedback. Avoid this contact by keeping your club pointing at your target at the top of your swing.
 
 toc: true
 related: true
@@ -42,7 +42,7 @@ A common cause of an across the line position at the top of the swing is an insi
 
 ## How to check for across the line
 
-Affix StripeStick to the top of your trail shoulder and perpendicular to the ground when you stand straight up. StripeStick should appear to be parallel to the club at address. An across the line swing will be visible in video, as the club will cross over StripeStick at the top of your swing. In longer swings, your club will make contact with StripeStick, creating immediate feedback.
+Affix StripeStick front to back across your trail shoulder, parallel to the ground when you stand tall. StripeStick should appear to be parallel to the club at address. An across the line swing will be visible in video, as the club will cross over StripeStick at the top of your swing. In longer swings, your club will make contact with StripeStick, creating immediate feedback.
 
 ## The StripeStick drill for across the line
 
