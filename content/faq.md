@@ -18,7 +18,7 @@ faq_groups:
       - q: Which swing faults does StripeStick help with?
         a: StripeStick helps with your hands getting too high in the backswing, when your club gets "across the line" at the top, when your hips don't rotate enough, or when your hips "spin out", or rotate too aggressively in the downswing.
       - q: Does StripeStick work for left-handed golfers?
-        a: Absolutely, in a left-handed golfer, position StripeStick over your left shoulder, which will be your trail shoulder to address high hands or across the line swing faults.
+        a: "Yes. If you’re left-handed, attach StripeStick over your left shoulder, which is your trail shoulder, to work on high hands or across the line."
 
   - heading: Fit, safety and size
     faqs:

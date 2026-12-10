@@ -7,11 +7,11 @@ footer_label: What is swing plane?
 eyebrow: Guide
 nav: /drills/
 order: 6
-updated: 2026-12-08
+updated: 2026-12-10
 llms: how shoulder plane works and how to feel it.
 
 quick_answer: >-
-  Think of your swing plane, as Ben Hogan once described, as a pane of glass that rests from the ball through your shoulders, and behind your back. Your club should follow this trajectory to remain "on plane", and StripeStick can help you find it.
+  Swing plane is the angle and path your club travels on as it swings around your body. Ben Hogan pictured it as a pane of glass resting from the ball through your shoulders. Your club should stay along that plane to remain “on plane”, and StripeStick helps you see and feel it.
 
 
 toc: true
@@ -20,9 +20,9 @@ related_heading: Drills for each fault
 
 faqs:
   - q: Is there one correct swing plane?
-    a: While there are many different ways to strike a golf ball and many different unique swing paths, there are some common traits that appear consistently across touring professionals.
+    a: "No. The right plane depends on your height, posture, club and swing style, and touring professionals vary too. What good swings share is a club that stays on a consistent plane, rather than lifting above it or dropping below it."
   - q: How can I check my swing plane without a coach?
-    a: You can use a combination of StripeStick, videos, a mirror, and a swing coach to assess if your swing plane is too high, too low, too inside, or too outside.
+    a: "Film your swing from behind, down the target line, or use a mirror in the same spot, and compare the club’s path to your shoulder plane at the top. StripeStick gives you the same check during the swing: you’ll feel your arms or the club touch the stick when they leave the plane."
 ---
 
 ## Signs you’re off plane

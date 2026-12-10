@@ -1,14 +1,14 @@
 ---
 # Search result and page settings
 title: "High Hands at the Top: Causes and Drills | StripeStick"
-description: "Why your hands get too high at the top of the backswing, how to check for it, and drills to keep your arms on your shoulder plane, including a StripeStick drill."
+description: "Why your hands get too high at the top of the backswing, how to check for it, and a StripeStick drill to keep your arms on your shoulder plane."
 h1: "How to fix high hands at the top"
 label: "High hands at the top"
 eyebrow: Swing fault drill
 parent: /drills/
 nav: /drills/
 order: 2
-updated: 2026-12-08
+updated: 2026-12-10
 
 # Used on the drills overview and in related links
 plate_image: fault-high-hands.png
@@ -28,9 +28,9 @@ faqs:
   - q: "Is high hands at the top always a fault?"
     a: It is possible to play good golf consistently with high hands at the top. However, it is typically harder to time up the turn with your hands, and it can result in early extension as compensation, or lifting up out of posture before contact.
   - q: "How long does it take to fix high hands?"
-    a: The time it takes to fix high hands can vary, but it typically follows a pattern that's similar to most sports. The more often you practice and practice with intent, the faster you'll see results.
+    a: "It varies with how often you practice. Most of the work is building a new feel: start with slow half swings until your arms stay on your shoulder plane without pushing into the stick, then add speed. Short, regular sessions help the new feel stick."
   - q: Can I practice this drill at home?
-    a: While you can practice at home, ensure you're in a safe space with plenty of room to complete a full swing.
+    a: "Yes. You can practice it without a club: attach StripeStick, take your posture and make slow backswings with just your arms, feeling them stay just under the stick. If you use a club, make sure you have room for a full swing and enough ceiling height."
 ---
 
 ## What is high hands at the top?
@@ -52,3 +52,11 @@ Affix StripeStick across the top of your trail shoulder, front to back, so it’
 Set the stick across your trail shoulder front to back, emulating Ben Hogan’s “pane of glass” concept. When your hands extend above the shoulder plane in your backswing, you’ll feel the stick.
 
 {{ drill-panel: drill-1-before.png }}
+
+### Step by step
+
+1. Attach StripeStick front to back across the top of your trail shoulder, so it’s parallel to the ground when you stand tall.
+2. Take your address posture. The stick now tilts down toward the ball, along your shoulder plane.
+3. Make slow half backswings, keeping your arms on your shoulder plane so they barely graze the stick.
+4. If your hands or arms push into the stick, they’ve lifted too soon. Reset and try again.
+5. Once you can make five slow swings in a row without pushing into the stick, build up to full speed.
