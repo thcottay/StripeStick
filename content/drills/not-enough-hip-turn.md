@@ -16,19 +16,21 @@ card_text: "Your hips stall on the way back, so your arms do all the work. Power
 
 # Answers the page's main question on its own, in 40–60 words
 quick_answer: >-
-  TODO-COPY: 40–60 words that answer “how to get more hip turn in your backswing” on their own: what the fault is
-  and the fix. Search engines and AI answers quote this paragraph.
+  Not enough hip turn means your hips stall in the backswing, so your arms do all the work and you lose power.
+  To check it, attach StripeStick at your waist, resting across your hips, and make slow practice swings.
+  At the top, the stick should have turned about 45 degrees from where it started.
+  Less than that means your turn is incomplete.
 
 toc: true
 related: true
 
 faqs:
   - q: "Is not enough hip turn always a fault?"
-    a: "TODO-COPY: 40–60 word answer."
+    a: Yes, lack of hip turn in the backswing can lead to a number of downstream faults that ultimately cause lack of power, difficulty sequencing and lack of consistency. 
   - q: "How long does it take to fix hip turn?"
-    a: "TODO-COPY: 40–60 word answer."
+    a: Time it takes to fix hip turn can vary, but typically follows a pattern that's similar to most sports. The more often you practice and practice with intent, the faster you'll see results.
   - q: Can I practice this drill at home?
-    a: "TODO-COPY: 40–60 word answer."
+    a: Yes, this drill can absolutely be practiced at home with a full or half swing, or even without a club at all. To practice without a club, affix StripeStick to your waist, fold your arms across your chest, and watch and feel your hips move 45 degrees back to complete a full turn.
 ---
 
 ## What is not enough hip turn?
@@ -37,24 +39,12 @@ faqs:
 
 Your hips stall on the way back, so your arms do all the work. Power leaks out, and the club often comes over the top.
 
-TODO-COPY: 1–2 paragraphs explaining the fault in plain language, and the ball flight it usually causes.
-
-## What causes hip turn?
-
-TODO-COPY: 3–5 common causes as a bulleted list, one sentence each.
-
 ## How to check for hip turn
 
-TODO-COPY: How a golfer can spot this fault: a phone video angle, a mirror check, or what they feel. Use a numbered list if it’s a sequence.
+To check for the proper amount of hip turn affix StripeStick at your waist resting across your hips. Take several slow practice swings and assess the degree in which StripeStick rotates. 45 degrees is the ideal amount of hip turn.
 
 ## The StripeStick drill for hip turn
 
-Set the stick across your waist. It shows how far your hips rotate on the way back, so a stalled turn is easy to spot.
+Set the stick across your waist. It shows how far your hips rotate on the way back, so a stalled turn is easy to spot. At the top of your swing, look for a 45 degree angle from your original position for a complete hip turn. 
 
 {{ drill-panel: drill-2-before.png }}
-
-TODO-COPY: Numbered steps for the drill: setup, the feel to look for, reps and what success looks like.
-
-## Drills without a training aid
-
-TODO-COPY: 1–3 drills that need no equipment, each with a short heading (### Heading) and 2–3 sentences.

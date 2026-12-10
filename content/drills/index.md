@@ -12,15 +12,11 @@ updated: 2026-12-08
 llms: overview of the four faults StripeStick targets.
 
 quick_answer: >-
-  TODO-COPY: 40–60 words introducing the four faults and how on-body feedback helps you fix them.
+  High hands at the top, across the line, not enough hip turn and hips spinning out are common faults that result in lost power and inconsistent ball striking. Each of these is very fixable with the proper feedback with visual and feel cues during your live swing with StripeStick.
 ---
 
 ## Four common swing faults
 
 {{ drill-cards }}
-
-## Why these faults are hard to fix
-
-TODO-COPY: 1 paragraph: each fault happens where you can’t see it during the swing. Link to the swing plane guide.
 
 [Read the swing plane guide](/swing-plane/)

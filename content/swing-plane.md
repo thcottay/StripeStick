@@ -11,28 +11,19 @@ updated: 2026-12-08
 llms: how shoulder plane works and how to feel it.
 
 quick_answer: >-
-  TODO-COPY: 40–60 word definition of swing plane that stands on its own.
+  Think of your swing plane, as Ben Hogan once described, as a pane of glass that rests from the ball through your shoulders, and behind your back. Your club should follow this trajectory to remain "on plane", and StripeStick can help you find it.
+
 
 toc: true
 related: true
 related_heading: Drills for each fault
 
 faqs:
-  - q: What is the difference between swing plane and shoulder plane?
-    a: "TODO-COPY: 40–60 word answer."
   - q: Is there one correct swing plane?
-    a: "TODO-COPY: 40–60 word answer."
+    a: While there are many different ways to strike a golf ball and many different unique swing paths, there are some common traits that appear consistently across touring professionals.
   - q: How can I check my swing plane without a coach?
-    a: "TODO-COPY: 40–60 word answer."
+    a: You can use a combination of StripeStick, videos, a mirror, and a swing coach to assess if your swing plane is too high, too low, too inside, or too outside.
 ---
-
-## Swing plane, defined
-
-TODO-COPY: 1–2 paragraphs: the angle the club and arms travel on, and why it matters for contact and direction.
-
-## How your shoulders set the plane
-
-TODO-COPY: 1–2 paragraphs on shoulder plane, including Ben Hogan’s “pane of glass” image.
 
 ## Signs you’re off plane
 
@@ -43,5 +34,3 @@ Four common faults take the club off plane:
 ## How to see and feel your swing plane
 
 Most swing faults happen where you can’t watch them: over your shoulder at the top, or in your hips through impact. StripeStick clips to your shirt with magnets and turns with your shoulders and hips, so you can see and feel your swing plane on every rep.
-
-TODO-COPY: How to practice plane with video, a mirror and StripeStick, and when each helps.

@@ -16,9 +16,9 @@ faq_groups:
       - q: What is StripeStick?
         a: StripeStick is a patent-pending golf alignment stick that clips to your shirt with magnets and turns with your shoulders and hips, so you can see and feel your swing plane on every rep.
       - q: Which swing faults does StripeStick help with?
-        a: "TODO-COPY: 40–60 word answer that names the four faults."
+        a: StripeStick helps with your hands getting too high in the backswing, when your club gets "across the line" at the top, when your hips don't rotate enough, or when your hips "spin out", or rotate too aggressively in the downswing.
       - q: Does StripeStick work for left-handed golfers?
-        a: "TODO-COPY: 40–60 word answer."
+        a: Absolutely, in a left-handed golfer, position StripeStick over your left shoulder, which will be your trail shoulder to address high hands or across the line swing faults.
 
   - heading: Fit, safety and size
     faqs:
@@ -37,9 +37,9 @@ faq_groups:
     id: launch
     faqs:
       - q: When does StripeStick launch?
-        a: "TODO-COPY: 40–60 word answer. Don’t give a date you can’t commit to."
+        a: "StripeStick is launching soon, but we haven’t set a date yet. Join the waitlist and we’ll email you as soon as it’s ready. Waitlist members get first access."
       - q: How much will StripeStick cost?
-        a: "TODO-COPY: 40–60 word answer. Price hasn’t been announced yet."
+        a: "We haven’t set a price yet. When you join the waitlist, you can tell us what you’d expect to pay in the optional questionnaire, and those answers help shape the final price. Waitlist members will hear the price first, before StripeStick goes on sale."
       - q: How do I get early access?
         a: Join the waitlist. Waitlist members get first access when StripeStick launches.
 ---
