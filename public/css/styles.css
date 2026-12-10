@@ -349,7 +349,7 @@ h2[tabindex="-1"]:focus { outline: none; }
 .fault .card-title,
 .fault > p { padding-inline: 24px; }
 .fault .card-title { margin-top: 12px; }
-.fault > p:last-child { margin-top: 16px; font-size: 1.125rem; line-height: 1.5; }
+.fault > p:last-of-type { margin-top: 16px; font-size: 1.125rem; line-height: 1.5; }
 
 .short {
   display: grid;
@@ -1041,7 +1041,7 @@ h2[tabindex="-1"]:focus { outline: none; }
 .related__card .eyebrow { color: var(--mint); }
 .related__title { font-family: var(--display); font-size: 1.25rem; line-height: 1.15; }
 .text-link { display: inline-block; padding-block: 8px; font-weight: 600; text-underline-offset: 4px; }
-.fault .text-link { margin-top: 8px; }
+.fault .text-link { margin: 8px 24px 0; }
 .drill__text .text-link { margin-top: 16px; }
 .faq__more { margin-top: 24px; }
 
